@@ -1,0 +1,68 @@
+body {
+  margin: 0;
+  font-family: 'Lato', sans-serif;
+  background: #F5F5F5;
+  color: #333333;
+}
+
+header {
+  background: #0B3D91; /* Azul NASA */
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Montserrat', sans-serif;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+main {
+  display: flex;
+  height: calc(100vh - 70px);
+}
+
+#map {
+  flex: 3;
+  height: 100%;
+}
+
+.panel {
+  flex: 1;
+  background: #FFFFFF;
+  padding: 20px;
+  border-left: 2px solid #ddd;
+}
+
+.panel h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  color: #0B3D91;
+  margin-top: 0;
+}
+
+.panel label {
+  font-size: 0.95rem;
+}
+
+.panel input[type="checkbox"] {
+  accent-color: #2E8540; /* Verde sostenible */
+  margin-right: 6px;
+}
+
+.panel input[type="range"] {
+  width: 100%;
+  accent-color: #0B3D91;
+}
+
+footer {
+  background: #ecf0f1;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #555;
+  font-family: 'Lato', sans-serif;
+}

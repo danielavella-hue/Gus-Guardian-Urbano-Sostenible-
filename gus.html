@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUS - Guardian Urbano Sostenible</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos de Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>🏙️ GUS</h1>
+    <p>Guardian Urbano Sostenible</p>
+  </header>
+
+  <main>
+    <!-- Área del mapa -->
+    <div id="map"></div>
+
+    <!-- Panel lateral -->
+    <aside class="panel">
+      <h2>Panel de Análisis Urbano</h2>
+      <div>
+        <input type="checkbox" id="calor">
+        <label for="calor">Mostrar Mapa de Calor</label>
+      </div>
+      <div>
+        <input type="checkbox" id="zonas">
+        <label for="zonas">Analizar Zonas Verdes</label>
+      </div>
+      <div>
+        <input type="checkbox" id="densidad">
+        <label for="densidad">Ver Densidad Poblacional</label>
+      </div>
+
+      <div style="margin-top:20px;">
+        <label for="crecimiento">Control de Crecimiento</label><br>
+        <input type="range" id="crecimiento" min="2015" max="2025" value="2020" step="1">
+        <div style="display:flex; justify-content:space-between;">
+          <span>2015</span>
+          <span>2025</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Fuente: Satélites / Datos Municipales
+  </footer>
+
+  <!-- Script de Leaflet -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Inicializar mapa centrado en Chiquinquirá
+    var map = L.map('map').setView([5.616, -73.817], 14);
+
+    // Cargar mapa base de OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Ejemplo: marcador en el centro
+    L.marker([5.616, -73.817]).addTo(map)
+      .bindPopup("Centro de Chiquinquirá")
+      .openPopup();
+  </script>
+</body>
+</html>
+
